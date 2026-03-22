@@ -1,0 +1,93 @@
+{ client_name: 'HireUp' }
+{ projectId: '95e73367-4455-4a2d-83fe-4040db153fbb' }
+{
+  'esp-products': {
+    '553421569': {
+      product_id: 553421569,
+      product_supplier_code: 'NKDC1963',
+      supplier_id: '9da87da3-7ce5-490d-9e0d-d59962ead31f',
+      division_id: '832374aa-742f-4144-b698-70337f8717ff',
+      division_name: 'SanMar'
+    }
+  }
+}
+{
+  'esp-products': [
+    {
+      catalog: 'esp-products'
+      product_id: 553421569,
+      product_supplier_code: 'NKDC1963',
+      supplier_id: '9da87da3-7ce5-490d-9e0d-d59962ead31f',
+      division_id: '832374aa-742f-4144-b698-70337f8717ff',
+      division_name: 'SanMar'
+    }
+  ]
+}
+
+{ client_name: 'HireUp' }
+{
+  customer_uuid: '53e0af63-e386-40dd-baf7-4c560466a3a7',
+  customer_name: 'HireUp',
+  customer_number: '',
+  parent_customer_name: "Doc Brown's Auto",
+  order_uuid: 'e66efd94-6976-4cc9-8f86-bf87b2aadaa5',
+  order_no: 35236,
+  transaction_date: '2026-03-18',
+  po_number: '',
+  terms: 'Credit Card',
+  ship_date: '',
+  billto_email: 'nathan@commonsku.com',
+  contact_name: 'Nathan TestClient',
+  first_name: 'Nathan',
+  last_name: 'TestClient',
+  shipto_name: 'Home',
+  shipto_first_name: 'Nathan',
+  shipto_last_name: 'TestClient',
+  order_rep_uuid: 'ec2a0cd9-ade5-400c-a913-16d93d09ee02',
+  order_rep: 'Nathan Poch',
+  client_rep_uuid: 'ec2a0cd9-ade5-400c-a913-16d93d09ee02',
+  client_rep: 'Nathan Poch',
+  due_date: '2026-03-18',
+  ship_method: '',
+  items: [],
+  project_number: 19153,
+  project_name: 'Made Through API Test',
+  event_type: 'Individual',
+  currency: 'USD',
+  total_taxes: '0.00',
+  total_subtotal: '0.00',
+  total: '0.00',
+  distributor_name: 'Vandelay Promotions',
+  order_date: '2026-03-18',
+  date_exported: null,
+  tags: '',
+  billto_uuid: '161535cd-763d-42d1-8069-931b6ee11099',
+  billto_company: 'XYZ',
+  billto_line_1: '281 Mutual Street',
+  billto_line_2: 'unit 1605',
+  billto_line_3: '',
+  billto_line_4: '',
+  billto_city: 'Toronto',
+  billto_state: 'ON',
+  billto_postal: 'M4Y3C4',
+  billto_country: 'Canada',
+  billto_name: 'Home',
+  shipto_uuid: '161535cd-763d-42d1-8069-931b6ee11099',
+  shipto_company: 'XYZ',
+  shipto_line_1: '281 Mutual Street',
+  shipto_line_2: 'unit 1605',
+  shipto_line_3: '',
+  shipto_line_4: '',
+  shipto_city: 'Toronto',
+  shipto_state: 'ON',
+  shipto_postal: 'M4Y3C4',
+  shipto_country: 'Canada',
+  date_created: '2026-03-18',
+  status_name: 'New'
+}
+{
+  message: 'Bad Request',
+  errors: [
+    'Ambiguous product. Allowed variants: [553421569-848010853, 553421569-848010854, 553421569-848010855, 553421569-848010856, 553421569-848115204, 553421569-848115205, 553421569-848115206, 553421569-848115207]'
+  ]
+}
