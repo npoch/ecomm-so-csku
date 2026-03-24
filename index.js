@@ -166,7 +166,7 @@ async function breakdownLoop(array, createItem){
         }  
         })
         .then((res) => {
-            console.log(`loop call ${i}`);
+            console.log(`${i+1} Variant details and quantity added`);
             resArray = resArray.concat(res.data.breakdown);
         })
         .catch((err) => {
@@ -263,6 +263,7 @@ async function main(){
         console.log({project_id: project.project_id});
         console.log({project_number: project.project_number});
     }
+    console.log("Created Project")
     // get form details
     const formData = await getFormData({project_number: 19153});
     console.log({order_uuid: formData.order_uuid});
@@ -270,17 +271,18 @@ async function main(){
     
     // Look up product
     const searchResult = await searchItem();
+    console.log("searched for shirt")
     
     // add product to project
     const createItem = await addItemToProject(searchResult, formData);
     console.log('##########');
     console.log(createItem.item_id);
     console.log(createItem.item_name);
-    console.log('##########');
+    console.log('########## Added shirt to order');
     
     // update item quantity and other details
     const updateItem = await updateItemQuantity(createItem);
-    console.log(updateItem.item.item_id);
+    console.log('Updated initial quantity and variant details');
     // add breakdown of size_id and color_id variants (loop)
     let array = [
         {
@@ -341,19 +343,21 @@ async function main(){
     
     // add decoration location
     const decorationLocation = await addDecorationLocation(createItem);
-    console.log('### decoration location');
-    console.log(decorationLocation.item_location);
+    console.log('### Added decoration location');
+    // console.log(decorationLocation.item_location);
     // add decoration details -- can't add item costs
     
     project_id = '95e73367-4455-4a2d-83fe-4040db153fbb';
     // upload file for artwork
     const image = await uploadDecoFile(project_id, logo_url);
-    console.log('### image file id');
-    console.log(image.file.file_id);
+    console.log('### Uploaded image to project');
+    // console.log(image.file.file_id);
     // add decoration artwork
     const artwork = await addArtwork(decorationLocation.item_location.item_location_id, image.file.file_id, imprint_id, proof_id);
-    console.log('### artwork');
-    console.log(artwork);
+    console.log('### configured artwork/ decoration details ');
+    // console.log(artwork);
+    console.log("You made a project through the API");
+    console.log("YOU GO GLENN COCO!!");
 };
 main();
 
