@@ -4,10 +4,14 @@ require('dotenv').config({path: '.env'});
 
 
 const apiKey = process.env.API_KEY;
-const baseUrl = 'https://fws09sh894.execute-api.us-east-1.amazonaws.com/beta';
+// const baseUrl = 'https://fws09sh894.execute-api.us-east-1.amazonaws.com/beta';
+const baseUrl = 'https://o2jyj8dvk8.execute-api.us-east-1.amazonaws.com/beta';
+// const baseUrl = 'https://commonsku-api.prd.commonskuprd.com';
+const clientName = "HireUp";
+const projectName = "API Made Demo - ANTHEM"
 
-async function getClient(){
-    return axios.get(`${baseUrl}/clients?client_name=HireUp`,{
+async function getClient(client){
+    return axios.get(`${baseUrl}/clients?client_name=${client}`,{
         headers: {
             'x-api-key': apiKey,
             Accept: 'application/json',
@@ -23,11 +27,11 @@ async function getClient(){
     })
 };
 
-async function makeProject(client){
+async function makeProject(client, projectName){
     const {client_id} = client;
     return axios.post(`${baseUrl}/projects`,{
         "client_id": client_id,
-        "project_name": "Made Through API Test",
+        "project_name": projectName,
         "event_type": "Individual",
         "budget": "5000.00",
         "inhands_date": "2026-04-15",
@@ -52,7 +56,7 @@ async function makeProject(client){
 };
 
 async function getFormData(project){
-    return axios.get(`${baseUrl}/sales_orders?project_number=${project.project_number}`,{
+    return axios.get(`${baseUrl}/sales_orders?project_number=${project}`,{
         headers: {
             'x-api-key': apiKey,
             Accept: 'application/json',
@@ -249,23 +253,25 @@ async function addArtwork(item_location_id, file_id, imprint_id, proof_id){
 };
 
 async function main(){
-    let project_id = '95e73367-4455-4a2d-83fe-4040db153fbb';
+    // let project_id = '95e73367-4455-4a2d-83fe-4040db153fbb';
+    let project_id = '';
+    let project_number = '';
     let logo_url = 'https://www.shutterstock.com/image-vector/creative-modern-letter-u-logo-600nw-2657043749.jpg';
     let imprint_id = 'a3b76c2a-ffea-11e0-b240-1231392503bd';
     let proof_id = '950773f0-7b3d-11e0-819a-0800200c9a66';
     // Get Client info
-    const clientInfo = await getClient();
+    const clientInfo = await getClient(clientName);
     // use client info to make a project at the SO stage
     console.log({client_name: clientInfo[0].client_name});
     
-    if(project_id = ''){
-        const project = await makeProject(clientInfo[0]);
-        console.log({project_id: project.project_id});
-        console.log({project_number: project.project_number});
-    }
+    const project = await makeProject(clientInfo[0], projectName);
+    console.log({project_id: project.project_id});
+    console.log({project_number: project.project_number});
+    project_id = project.project_id;
+    project_number = project.project_number;
     console.log("Created Project")
     // get form details
-    const formData = await getFormData({project_number: 19153});
+    const formData = await getFormData(project_number);
     console.log({order_uuid: formData.order_uuid});
     console.log({order_number: formData.order_no});
     
@@ -347,7 +353,7 @@ async function main(){
     // console.log(decorationLocation.item_location);
     // add decoration details -- can't add item costs
     
-    project_id = '95e73367-4455-4a2d-83fe-4040db153fbb';
+    // project_id = '95e73367-4455-4a2d-83fe-4040db153fbb';
     // upload file for artwork
     const image = await uploadDecoFile(project_id, logo_url);
     console.log('### Uploaded image to project');
